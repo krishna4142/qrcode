@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>User Information Form</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui; margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#071021 0%, #0b1220 100%); color:#e6eef6}
+    .wrapper{width:100%;max-width:700px;padding:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px; padding:22px; box-shadow:0 6px 30px rgba(3,7,18,0.6);}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+    header h1{font-size:20px;margin:0}
+    form{padding:6px}
+    label{display:block;font-size:13px;color:var(--muted); margin-bottom:6px}
+    input[type=text], select, input[type=number]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .section{margin-bottom:14px}
+    .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .skill-label{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02);cursor:pointer}
+    .skill-label input{accent-color:var(--accent)}
+    .radio-row{display:flex;gap:12px;align-items:center}
+    .actions{display:flex;gap:8px;margin-top:8px}
+    button{background:var(--accent);border:none;color:#012; padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+      <header>
+        <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed)"></div>
+        <div>
+          <h1>User Information Form</h1>
+          <div style="color:var(--muted);font-size:13px">Collect user details, skills, and location preference.</div>
+        </div>
+      </header>
+
+      <form id="userForm" autocomplete="off">
+        <div class="section">
+          <label for="fullName">Full Name *</label>
+          <input id="fullName" name="fullName" type="text" placeholder="e.g. Vinay Kumar" required>
+        </div>
+
+        <div class="section row">
+          <div class="col">
+            <label for="regNo">Registration Number *</label>
+            <input id="regNo" name="regNo" type="text" placeholder="e.g. REG2025ABC" required>
+          </div>
+          <div class="col">
+            <label>Qualification *</label>
+            <div class="radio-row">
+              <label><input type="radio" name="qualification" value="B.Tech" required> B.Tech</label>
+              <label><input type="radio" name="qualification" value="MCA"> MCA</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <label>Skills (select multiple)</label>
+          <div class="skills" id="skillsWrap">
+            <label class="skill-label"><input type="checkbox" name="skills" value="HTML"> HTML</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="CSS"> CSS</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Java"> Java</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Python"> Python</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="React JS"> React JS</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="C++"> C++</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Cloud"> Cloud</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Linux"> Linux</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="JDBC"> JDBC</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Spring"> Spring</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Data Science"> Data Science</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Networking"> Networking</label>
+            <label class="skill-label"><input type="checkbox" name="skills" value="Cybersecurity"> Cybersecurity</label>
+          </div>
+          <div style="margin-top:10px;">
+            <label for="otherSkill">Other Skill (optional)</label>
+            <input type="text" id="otherSkill" name="otherSkill" placeholder="Enter your own skill">
+          </div>
+        </div>
+
+        <div class="section">
+          <label>Do you want to change location?</label>
+          <div class="radio-row">
+            <label><input type="radio" name="changeLocation" value="No" checked> No</label>
+            <label><input type="radio" name="changeLocation" value="Yes"> Yes</label>
+          </div>
+        </div>
+
+        <div class="section hidden" id="locationSelectWrap">
+          <label for="location">Choose location</label>
+          <select id="location" name="location">
+            <option value="">-- Select --</option>
+            <option value="Vizag">Vizag</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Noida">Noida</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <button type="button" class="secondary" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase + Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "employees-a79d2.firebaseapp.com",
+      databaseURL: "https://employees-a79d2-default-rtdb.firebaseio.com/",
+      projectId: "employees-a79d2",
+      storageBucket: "employees-a79d2.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const form = document.getElementById('userForm');
+    const changeLocationRadios = document.getElementsByName('changeLocation');
+    const locationWrap = document.getElementById('locationSelectWrap');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function toggleLocation(){
+      const val = Array.from(changeLocationRadios).find(r=>r.checked).value;
+      if(val === 'Yes') locationWrap.classList.remove('hidden');
+      else { locationWrap.classList.add('hidden'); document.getElementById('location').value = ''; }
+    }
+
+    Array.from(changeLocationRadios).forEach(r=> r.addEventListener('change', toggleLocation));
+    toggleLocation();
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+
+      const name = document.getElementById('fullName').value.trim();
+      const reg = document.getElementById('regNo').value.trim();
+      const qual = document.querySelector('input[name="qualification"]:checked');
+      const otherSkill = document.getElementById('otherSkill').value.trim();
+      const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(i=>i.value);
+      if(otherSkill) skills.push(otherSkill);
+      const changeLoc = Array.from(document.querySelectorAll('input[name="changeLocation"]')).find(r=>r.checked).value;
+      const loc = document.getElementById('location').value;
+
+      if(!name || !reg || !qual){
+        alert('Please fill all required fields.');
+        return;
+      }
+
+      const studentData = {
+        fullName: name,
+        regNo: reg,
+        qualification: qual.value,
+        skills: skills,
+        changeLocation: changeLoc,
+        location: loc
+      };
+
+      try {
+        const studentRef = ref(db, 'student');
+        const newStudentRef = push(studentRef);
+        await set(newStudentRef, studentData);
+        alert('Data saved successfully in Firebase!');
+        form.reset();
+        toggleLocation();
+      } catch (err) {
+        console.error(err);
+        alert('Error saving data to Firebase.');
+      }
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      if(confirm('Reset form?')){
+        form.reset();
+        toggleLocation();
+      }
+    });
+  </script>
+</body>
+</html>
